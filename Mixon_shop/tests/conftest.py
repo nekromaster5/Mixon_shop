@@ -23,9 +23,8 @@ def make_product(db, category, product_type):
     """Фабрика товаров: make_product(name="X", price="10.00", ...)."""
 
     def _make_product(name="Product", price="10.00", **kwargs):
-        return Product.objects.create(
-            name=name, category=category, type=product_type, price=price, **kwargs
-        )
+        kwargs.setdefault("type", product_type)
+        return Product.objects.create(name=name, category=category, price=price, **kwargs)
 
     return _make_product
 

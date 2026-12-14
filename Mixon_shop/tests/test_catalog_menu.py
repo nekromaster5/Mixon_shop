@@ -46,3 +46,19 @@ def test_mobile_menu_accordion_lists_fixed_sections_and_db_content(client):
         assert mobile.count("mobile-catalog__toggle") == len(MENU_SECTIONS)
     assert "Краски для стен" in mobile
     assert f"?product_category_id={wall.id}&amp;type={facade.id}" in mobile
+
+
+@pytest.mark.django_db
+def test_home_banner_is_link_without_caption(client, settings, tmp_path):
+    """Правки 03-11-2026: под слайдером не выводится текст, клик ведёт по ссылке."""
+    settings.MEDIA_ROOT = tmp_path
+    from django.core.files.uploadedfile import SimpleUploadedFile
+    from Mixon_shop.models import MainPageBanner
+
+    MainPageBanner.objects.create(
+        image=SimpleUploadedFile("b.png", b"x", content_type="image/png"),
+        description="Текст баннера", link="/catalogue/?brand=mixon", is_used=True,
+    )
+    text = client.get("/").content.decode()
+    assert 'href="/catalogue/?brand=mixon"' in text
+    assert "main_image_description" not in text

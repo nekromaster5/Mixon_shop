@@ -92,7 +92,6 @@ class BranchTranslationOptions(TranslationOptions):
 
 class MainPageBannerTranslationOptions(TranslationOptions):
     fields = ('description',)
-    required_languages = both_languages('description')
 
 
 for model in (Region, City, OrderStatus, ShipmentMethod, PaymentMethod, ProductTableRow):

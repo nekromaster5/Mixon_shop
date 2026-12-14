@@ -13208,3 +13208,17 @@ body.registration-modal-open { overflow: hidden; }
     min-width: 32px;
     min-height: 32px;
 }
+
+/* Каталог: переключатель 4 / 3 товара в ряд (кнопки справа от сортировки).
+   На телефоне и планшете кнопки скрыты, там остаётся прежняя сетка. */
+@media only screen and (min-width: 992px) {
+    #products-container.products-grid--4 > div {
+        flex: 0 0 25%;
+        max-width: 25%;
+    }
+
+    #products-container.products-grid--3 > div {
+        flex: 0 0 33.3333%;
+        max-width: 33.3333%;
+    }
+}

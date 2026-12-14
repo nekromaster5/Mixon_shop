@@ -898,7 +898,11 @@ class MainPageSections(models.Model):
 
 class MainPageBanner(models.Model):
     image = models.ImageField(upload_to='main_page/images/', verbose_name='изображение банера')
-    description = models.TextField(verbose_name='описание банера')
+    description = models.TextField(verbose_name='описание банера', blank=True, default='',
+                                   help_text='Не показывается на сайте, используется как подпись картинки для поиска.')
+    link = models.CharField(max_length=500, blank=True, default='', verbose_name='ссылка',
+                            help_text='Куда ведёт клик по баннеру: полный адрес (https://...) '
+                                      'или путь на сайте (/catalogue/...). Пусто — баннер без ссылки.')
     is_used = models.BooleanField(default=False, verbose_name='должен ли сейчас отображаться')
 
     class Meta:

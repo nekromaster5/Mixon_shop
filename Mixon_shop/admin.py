@@ -512,11 +512,11 @@ class PaymentMethodAdmin(TranslationAdmin):
 
 @admin.register(MainPageBanner)
 class MainPageBannerAdmin(HelpTextMixin, TranslationAdmin):
-    list_display = ('preview', 'description', 'is_used')
+    list_display = ('preview', 'description', 'link', 'is_used')
     list_display_links = ('preview', 'description')
     list_editable = ('is_used',)
     list_filter = ('is_used',)
-    search_fields = ('description_uk', 'description_ru')
+    search_fields = ('description_uk', 'description_ru', 'link')
     HELP_TEXTS = {'is_used': 'Снимите отметку, чтобы убрать баннер с главной, не удаляя его.'}
 
     @admin.display(description='баннер')

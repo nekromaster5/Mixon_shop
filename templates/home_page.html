@@ -43,11 +43,12 @@
                          aria-label="{% translate "Главные предложения" %}">
                         {% for banner in banners %}
                             <div class="main_image_slide {% if not forloop.first %}hidden{% endif %}">
+                                {% if banner.link %}<a class="main_image_link" href="{{ banner.link }}">{% endif %}
                                 <img class="main_image_img"
                                      src="{{ banner.image.url }}"
-                                     alt="{{ banner.description|truncatewords:5 }}"
-                                     loading="lazy">
-                                <div class="main_image_description">{{ banner.description }}</div>
+                                     alt="{{ banner.description|default:_('Баннер')|truncatewords:5 }}"
+                                     {% if not forloop.first %}loading="lazy"{% endif %}>
+                                {% if banner.link %}</a>{% endif %}
                             </div>
                             {% empty %}
                             {% for i in "12345" %}
@@ -56,7 +57,6 @@
                                          src="{% static '/src/assets/img/icon/slaider 2.png' %}"
                                          alt="Placeholder"
                                          loading="lazy">
-                                    <div class="main_image_description"></div>
                                 </div>
                             {% endfor %}
                         {% endfor %}
