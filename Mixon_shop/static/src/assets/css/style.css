@@ -11574,6 +11574,7 @@ details > summary::-webkit-details-marker {
     object-fit: cover;
 }
 .main_image_description { padding-top: 0.8rem; white-space: normal; }
+.main_image_link { display: block; width: 100%; }
 .main_image_arrow {
     position: absolute;
     top: calc(50% - 2rem);
