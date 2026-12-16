@@ -512,11 +512,11 @@ class PaymentMethodAdmin(TranslationAdmin):
 
 @admin.register(MainPageBanner)
 class MainPageBannerAdmin(HelpTextMixin, TranslationAdmin):
-    list_display = ('preview', 'description', 'is_used')
+    list_display = ('preview', 'description', 'link', 'is_used')
     list_display_links = ('preview', 'description')
     list_editable = ('is_used',)
     list_filter = ('is_used',)
-    search_fields = ('description_uk', 'description_ru')
+    search_fields = ('description_uk', 'description_ru', 'link')
     HELP_TEXTS = {'is_used': 'Снимите отметку, чтобы убрать баннер с главной, не удаляя его.'}
 
     @admin.display(description='баннер')
@@ -645,8 +645,8 @@ class BranchAdmin(HelpTextMixin, TranslationAdmin):
         'address_short': 'Короткий адрес для списков, например «ул. Бугаевская, 21».',
         'address_base': 'Полный адрес для страницы контактов.',
         'address_detail': 'Уточнение: этаж, вход, ориентир.',
-        'map_info': 'Координаты для карты в виде «lat: 46.4825, lng: 30.7233» '
-                    '(числа можно скопировать из Google Maps).',
+        'map_info': 'Координаты для карты: «46.4825, 30.7233» (так их копирует Google Maps) '
+                    'или «lat: 46.4825, lng: 30.7233».',
     }
 
 

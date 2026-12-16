@@ -13,7 +13,7 @@ import math
 from .models import MainPageSections
 from django.core.paginator import Paginator, PageNotAnInteger, EmptyPage
 from django.http import JsonResponse
-from django.db.models import F, Case, When, Value, DecimalField, Count, Min, Max, Exists, OuterRef
+from django.db.models import F, Case, When, Value, DecimalField, Count, Min, Max, Exists, OuterRef, Q
 from django.db.models.functions import Coalesce
 from django.contrib.auth import login, authenticate, logout, update_session_auth_hash
 from django.contrib import messages
@@ -313,12 +313,19 @@ class CataloguePage(View):
             except (Category.DoesNotExist, ValueError, TypeError):
                 product_category = None
 
+        # Товар привязан к категории напрямую (Product.category), а тип товара
+        # может быть не указан или не связан с категорией. Раньше фильтр шёл
+        # через типы категории, и товары без такой связи пропадали из каталога.
+        products = Product.objects.all()
         if product_category:
-            product_types = ProductType.objects.filter(categories=product_category.id)
+            products = products.filter(category=product_category)
+            product_types = ProductType.objects.filter(
+                Q(categories=product_category) | Q(product__category=product_category)
+            ).distinct()
         else:
             product_types = ProductType.objects.all()
 
-        products = Product.objects.filter(type__in=product_types).prefetch_related('images').annotate(
+        products = products.prefetch_related('images').annotate(
             likes_count=Count('favoriteproduct'),
             comments_count=Count('reviews'),
             effective_price=Coalesce(

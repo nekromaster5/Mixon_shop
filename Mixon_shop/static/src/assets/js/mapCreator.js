@@ -13,9 +13,12 @@ function setupMapListeners() {
 
     function updateMap(mapInfo) {
 
-        // Извлекаем координаты из mapInfo вида «lat: 46.4825, lng: 30.7233»;
-        // если в филиале они не заданы или записаны иначе, карту не трогаем.
-        const coords = String(mapInfo || "").match(/lat\s*:\s*(-?\d+(?:\.\d+)?)\s*,\s*lng\s*:\s*(-?\d+(?:\.\d+)?)/i);
+        // Координаты можно вводить как «lat: 46.4825, lng: 30.7233» или просто
+        // «46.4825, 30.7233» (так их копирует Google Maps); если в филиале они
+        // не заданы или записаны иначе, карту не трогаем.
+        const text = String(mapInfo || "");
+        const coords = text.match(/lat\s*:\s*(-?\d+(?:\.\d+)?)\s*[,;]\s*lng\s*:\s*(-?\d+(?:\.\d+)?)/i)
+            || text.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,;]\s*(-?\d+(?:\.\d+)?)\s*$/);
         if (!coords) return;
         const lat = parseFloat(coords[1]);
         const lng = parseFloat(coords[2]);
