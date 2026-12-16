@@ -13221,4 +13221,13 @@ body.registration-modal-open { overflow: hidden; }
         flex: 0 0 33.3333%;
         max-width: 33.3333%;
     }
+
+    /* В 4 колонки карточка уже: меньше боковые отступы у названия и место
+       под 3 строки, иначе длинное название наезжает на звёзды рейтинга. */
+    #products-container.products-grid--4 .product__card--title {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        height: 6.6rem;
+        overflow: hidden;
+    }
 }
