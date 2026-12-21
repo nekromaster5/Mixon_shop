@@ -273,6 +273,13 @@
                                     </button>
                                 {% endfor %}
                             </div>
+                            {% if not table_rows %}
+                                <div class="pd-pack__qty">
+                                    <label class="pd-label" for="pd-single-qty">{% translate "Кол-во" %}:</label>
+                                    <input type="number" id="pd-single-qty" class="pc-qty__input" min="1" max="9999" value="1"
+                                           inputmode="numeric">
+                                </div>
+                            {% endif %}
                         </div>
                         {% endif %}
                         {% if table_rows %}
@@ -1198,6 +1205,12 @@
         function selectionToFormData(formData) {
             const selection = currentSelection();
             if (selection.parameterValue) formData.append('parameter_value', selection.parameterValue);
+            // Без таблицы вариантов количество задаётся одним полем рядом с упаковкой
+            const singleQty = document.getElementById('pd-single-qty');
+            if (singleQty && !selection.rows.length) {
+                const quantity = parseInt(singleQty.value, 10);
+                formData.append('quantity', quantity > 0 ? quantity : 1);
+            }
             selection.rows.forEach(row => {
                 formData.append('row', row.id);
                 formData.append('quantity_' + row.id, row.quantity);
