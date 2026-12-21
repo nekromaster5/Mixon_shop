@@ -13232,3 +13232,14 @@ body.registration-modal-open { overflow: hidden; }
         overflow: hidden;
     }
 }
+
+.pd-pack__qty {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.pd-pack__qty .pd-label {
+    margin: 0;
+}

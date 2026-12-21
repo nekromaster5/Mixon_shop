@@ -199,3 +199,25 @@ def test_order_stores_variant_lines(client, make_product, branch, shipment_metho
     lines = OrderProduct.objects.order_by("id")
     assert [(line.quantity, line.table_row) for line in lines] == [(2, white), (3, black)]
     assert "W1" in lines[0].variant
+
+
+@pytest.mark.django_db
+def test_pack_quantity_without_table_rows_multiplies_price(client, make_product):
+    """Три упаковки по 3 л без таблицы вариантов: 3 × 300 = 900."""
+    from Mixon_shop.models import ProductParameter, ProductParameterValue
+
+    product = make_product(name="Paint", price="300.00")
+    product.parameter = ProductParameter.objects.create(name="Упаковка", unit="л")
+    product.save()
+    three = ProductParameterValue.objects.create(product=product, value="3")
+
+    page = client.get(f"/product/{product.id}/").content.decode()
+    assert 'id="pd-single-qty"' in page  # без таблицы количество вводится рядом с упаковкой
+
+    client.post(f"/cart/add/{product.id}/", {"parameter_value": three.id, "quantity": 3},
+                HTTP_X_REQUESTED_WITH="XMLHttpRequest")
+    response = client.get("/cart/")
+    [item] = response.context["cart_items"]
+    assert item["quantity"] == 3
+    assert item["total_price"] == Decimal("900.00")
+    assert response.context["total_price"] == Decimal("900.00")
